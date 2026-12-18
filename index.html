@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#300008">
+<title>Welcome 2027 ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --wine:#300008;
+  --wine2:#47000e;
+  --gold:#c9a17e;
+  --cream:#f7f0e8;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:radial-gradient(ellipse at center,#4b0011,#300008 65%,#220005);
+  color:var(--cream);
+  font-family:'Cormorant Garamond',serif;
+  overflow-x:hidden;
+}
+
+#sky{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:#fff;
+  border-radius:50%;
+  box-shadow:0 0 7px #fff;
+  animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:.15;transform:scale(.7)}
+  to{opacity:1;transform:scale(1.5)}
+}
+
+.confetti{
+  position:absolute;
+  top:-15px;
+  width:3px;
+  height:9px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(700deg);
+    opacity:0;
+  }
+}
+
+main{position:relative;z-index:1}
+
+.screen{
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:35px 18px;
+}
+
+.inner{
+  width:100%;
+  max-width:500px;
+  margin:auto;
+}
+
+.script{
+  font-family:'Great Vibes',cursive;
+  font-weight:400;
+}
+
+/* COUNTDOWN */
+
+.year{
+  font-size:80px;
+  letter-spacing:15px;
+  padding-left:15px;
+  line-height:1;
+}
+
+.year-label{
+  font-size:10px;
+  letter-spacing:7px;
+  color:#c5a29c;
+  margin-top:12px;
+}
+
+.count-title{
+  font-size:43px;
+  margin:12px 0 25px;
+}
+
+.countdown{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.unit b{
+  display:block;
+  font-size:27px;
+  font-weight:400;
+  letter-spacing:3px;
+}
+
+.unit small{
+  display:block;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#c4a5a0;
+  margin-top:5px;
+}
+
+.colon{
+  font-size:25px;
+}
+
+.count-note{
+  margin-top:30px;
+  font-size:13px;
+  color:#c3a5a0;
+}
+
+/* HAPPY NEW YEAR */
+
+.happy{
+  font-size:clamp(70px,15vw,105px);
+  line-height:.95;
+  text-shadow:0 0 25px #e5b2a522;
+}
+
+.happy span{display:block}
+
+/* ENVELOPE */
+
+.gift-title{
+  font-size:35px;
+  margin-bottom:25px;
+}
+
+.envelope{
+  width:255px;
+  height:185px;
+  position:relative;
+  margin:auto;
+  cursor:pointer;
+  filter:drop-shadow(0 15px 20px #15000699);
+}
+
+.envelope-base{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(145deg,#5a1023,#300008);
+  border:1px solid #96616a;
+  overflow:hidden;
+}
+
+.envelope-base:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(35deg,transparent 49%,#87404e 50%,transparent 51%),
+    linear-gradient(145deg,transparent 49%,#87404e 50%,transparent 51%);
+}
+
+.ornament{
+  position:absolute;
+  inset:7px;
+  width:calc(100% - 14px);
+  height:calc(100% - 14px);
+  z-index:2;
+  pointer-events:none;
+}
+
+.flap{
+  position:absolute;
+  inset:0 0 auto;
+  height:58%;
+  background:linear-gradient(145deg,#75233a,#3b0613);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;
+  transition:transform .9s ease;
+  z-index:3;
+}
+
+.wax{
+  position:absolute;
+  z-index:4;
+  left:50%;
+  top:51%;
+  transform:translate(-50%,-50%);
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,#c47b69,#76283a);
+  border:2px solid #c69a82;
+  box-shadow:0 0 0 3px #3a0712;
+}
+
+.wax:after{
+  content:"♥";
+  color:#f0cdb4;
+  font-size:21px;
+  position:absolute;
+  inset:8px;
+}
+
+.envelope.open .flap{
+  transform:rotateX(180deg);
+}
+
+.open-hint{
+  margin-top:20px;
+  font-size:10px;
+  letter-spacing:5px;
+  color:#c4a09d;
+}
+
+.letter{
+  display:none;
+  position:relative;
+  max-width:390px;
+  margin:25px auto 0;
+  padding:35px 25px;
+  background:linear-gradient(145deg,#fff5e9,#e9d6c5);
+  color:#632b37;
+  box-shadow:0 15px 35px #12000599;
+}
+
+.letter:before{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1px solid #c2a18c;
+}
+
+.letter.show{
+  display:block;
+  animation:letterOpen .8s ease both;
+}
+
+@keyframes letterOpen{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.letter p{
+  font-size:19px;
+  line-height:1.6;
+  position:relative;
+}
+
+.signature{
+  margin-top:22px;
+  font-size:11px;
+  letter-spacing:5px;
+}
+
+/* MUSIC */
+
+.song-card{
+  max-width:430px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:13px;
+  border:1px solid #75404b;
+  border-radius:13px;
+  background:linear-gradient(135deg,#4b0a19,#35000c);
+  text-align:left;
+}
+
+.song-cover{
+  width:85px;
+  height:85px;
+  object-fit:cover;
+  border-radius:8px;
+  background:#75404b;
+}
+
+.song-info{flex:1;min-width:0}
+
+.song-name{font-size:28px}
+
+.song-sub{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#c3a5a0;
+}
+
+audio{
+  width:100%;
+  height:30px;
+  margin-top:8px;
+}
+
+/* MEMORIES */
+
+.memory-title{
+  font-size:38px;
+  margin-bottom:28px;
+}
+
+.photo-frame{
+  width:min(70vw,270px);
+  margin:auto;
+  padding:9px 9px 0;
+  background:#f7f0e8;
+  box-shadow:0 10px 25px #10000599;
+  transform:rotate(-1deg);
+}
+
+.photo-frame img{
+  display:block;
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  background:#d8c9bd;
+}
+
+.photo-frame figcaption{
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#8c4b53;
+  font-size:29px;
+}
+
+.memory-screen:nth-of-type(even) .photo-frame{
+  transform:rotate(1deg);
+}
+
+/* END */
+
+.end-small{
+  font-size:25px;
+  color:#d3b7ad;
+}
+
+.end-title{
+  font-size:clamp(45px,10vw,65px);
+  margin-top:10px;
+}
+
+.end-note{
+  font-size:13px;
+  color:#c3a5a0;
+  margin-top:10px;
+}
+
+footer{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  padding:20px;
+  color:#947477;
+  font-size:10px;
+  letter-spacing:4px;
+}
+
+@media(max-width:380px){
+  .year{font-size:65px}
+  .countdown{gap:7px}
+  .unit b{font-size:23px}
+  .envelope{width:230px;height:170px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+
+<main>
+
+<!-- COUNTDOWN -->
+<section class="screen">
+  <div class="inner">
+    <div class="year">2027</div>
+    <div class="year-label">N E W &nbsp; Y E A R</div>
+    <div class="script count-title">Countdown</div>
+
+    <div class="countdown">
+      <div class="unit">
+        <b id="days">00</b>
+        <small>DAYS</small>
+      </div>
+      <span class="colon">:</span>
+      <div class="unit">
+        <b id="hours">00</b>
+        <small>HOURS</small>
+      </div>
+      <span class="colon">:</span>
+      <div class="unit">
+        <b id="minutes">00</b>
+        <small>MINUTES</small>
+      </div>
+      <span class="colon">:</span>
+      <div class="unit">
+        <b id="seconds">00</b>
+        <small>SECONDS</small>
+      </div>
+    </div>
+
+    <div class="count-note">
+      A new year, a new beginning...
+    </div>
+  </div>
+</section>
+
+<!-- GREETING -->
+<section class="screen">
+  <div class="inner">
+    <h1 class="script happy">
+      <span>Happy</span>
+      <span>New Year</span>
+    </h1>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="screen">
+  <div class="inner">
+
+    <div class="script gift-title">A little gift for you</div>
+
+    <div class="envelope" id="envelope"
+         onclick="openLetter()">
+
+      <div class="envelope-base"></div>
+
+      <svg class="ornament" viewBox="0 0 240 174">
+        <g fill="none" stroke="#b27b80" stroke-width="1">
+          <path d="M12 12h38c-15 10-15 25 0 35-16-2-28 8-26 23"/>
+          <path d="M228 12h-38c15 10 15 25 0 35 16-2 28 8 26 23"/>
+          <path d="M12 162h38c-15-10-15-25 0-35-16 2-28-8-26-23"/>
+          <path d="M228 162h-38c15-10 15-25 0-35 16 2 28-8 26-23"/>
+          <path d="M110 14c-10 8-10 18 0 25m20-25c10 8 10 18 0 25"/>
+          <path d="M110 160c-10-8-10-18 0-25m20 25c10-8 10-18 0-25"/>
+        </g>
+      </svg>
+
+      <div class="flap"></div>
+      <div class="wax"></div>
+    </div>
+
+    <div class="open-hint" id="hint">TAP TO OPEN</div>
+
+    <div class="letter" id="letter">
+      <p>
+        This past year went by so fast,<br>
+        but every moment has a place<br>
+        in my heart.<br><br>
+        Thank you for being part of it.<br>
+        I wish you a beautiful year<br>
+        full of love and happiness.
+      </p>
+      <div class="script signature">With Love ♥</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section class="screen">
+  <div class="inner">
+
+    <div class="song-card">
+
+      <img class="song-cover"
+           src="images/song-cover.jpg"
+           alt="Song cover">
+
+      <div class="song-info">
+        <div class="script song-name">Our song</div>
+        <div class="song-sub">A SPECIAL MEMORY</div>
+
+        <audio controls>
+          <source src="music/song.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- PHOTO 1 -->
+<section class="screen memory-screen">
+  <div class="inner">
+    <h2 class="script memory-title">Our Memories</h2>
+    <figure class="photo-frame">
+      <img src="images/photo1.jpg" alt="Memory 1">
+      <figcaption class="script">January</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- PHOTO 2 -->
+<section class="screen memory-screen">
+  <div class="inner">
+    <h2 class="script memory-title">Our Memories</h2>
+    <figure class="photo-frame">
+      <img src="images/photo2.jpg" alt="Memory 2">
+      <figcaption class="script">March</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- PHOTO 3 -->
+<section class="screen memory-screen">
+  <div class="inner">
+    <h2 class="script memory-title">Our Memories</h2>
+    <figure class="photo-frame">
+      <img src="images/photo3.jpg" alt="Memory 3">
+      <figcaption class="script">June</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- PHOTO 4 -->
+<section class="screen memory-screen">
+  <div class="inner">
+    <h2 class="script memory-title">Our Memories</h2>
+    <figure class="photo-frame">
+      <img src="images/photo4.jpg" alt="Memory 4">
+      <figcaption class="script">September</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- PHOTO 5 -->
+<section class="screen memory-screen">
+  <div class="inner">
+    <h2 class="script memory-title">Our Memories</h2>
+    <figure class="photo-frame">
+      <img src="images/photo5.jpg" alt="Memory 5">
+      <figcaption class="script">December</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ENDING -->
+<section class="screen">
+  <div class="inner">
+    <div class="script end-small">Made with love for you</div>
+    <div class="end-title">Welcome 2027</div>
+    <div class="end-note">
+      I hope this year brings you endless happiness ♥
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>MADE WITH LOVE ♥</footer>
+
+<script>
+
+/* STARS */
+const sky = document.getElementById("sky");
+
+for(let i=0;i<120;i++){
+  const star=document.createElement("i");
+  star.className="star";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  star.style.animationDuration=(1.5+Math.random()*4)+"s";
+  star.style.animationDelay=(-Math.random()*5)+"s";
+  sky.appendChild(star);
+}
+
+/* CONFETTI */
+const colors=["#e8c7a8","#d6a7a4","#f0e1d4","#b98672"];
+
+for(let i=0;i<85;i++){
+  const piece=document.createElement("i");
+  piece.className="confetti";
+  piece.style.left=Math.random()*100+"%";
+  piece.style.background=colors[i%colors.length];
+  piece.style.animationDuration=(7+Math.random()*9)+"s";
+  piece.style.animationDelay=(-Math.random()*14)+"s";
+  sky.appendChild(piece);
+}
+
+/* COUNTDOWN */
+function updateCountdown(){
+
+  const target=new Date(2027,0,1,0,0,0).getTime();
+  const now=Date.now();
+  const remaining=Math.max(0,target-now);
+
+  const d=Math.floor(remaining/86400000);
+  const h=Math.floor(remaining/3600000)%24;
+  const m=Math.floor(remaining/60000)%60;
+  const s=Math.floor(remaining/1000)%60;
+
+  document.getElementById("days").textContent=String(d).padStart(2,"0");
+  document.getElementById("hours").textContent=String(h).padStart(2,"0");
+  document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+  document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* OPEN LETTER */
+function openLetter(){
+
+  document.getElementById("envelope").classList.add("open");
+
+  document.getElementById("letter").classList.add("show");
+
+  document.getElementById("hint").textContent=
+  "A MESSAGE JUST FOR YOU ♥";
+
+}
+
+</script>
+
+</body>
+</html>
