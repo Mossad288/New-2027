@@ -1,628 +1,530 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#300008">
-<title>Welcome 2027 ❤️</title>
+<title>Our Story 2027 ❤️</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
-:root{
-  --wine:#300008;
-  --wine2:#47000e;
-  --gold:#c9a17e;
-  --cream:#f7f0e8;
-}
-
-html{scroll-behavior:smooth}
-
 body{
-  background:radial-gradient(ellipse at center,#4b0011,#300008 65%,#220005);
-  color:var(--cream);
+  background:#300008;
+  color:#fff0e9;
   font-family:'Cormorant Garamond',serif;
-  overflow-x:hidden;
+  overflow:hidden;
 }
 
-#sky{
+#bg{
   position:fixed;
   inset:0;
-  overflow:hidden;
+  background:radial-gradient(ellipse at center,#590d20,#300008 65%,#200005);
+  z-index:-3;
+}
+
+#stars{
+  position:fixed;
+  inset:0;
   pointer-events:none;
-  z-index:0;
+  z-index:-1;
 }
 
 .star{
   position:absolute;
-  width:2px;
-  height:2px;
-  background:#fff;
+  width:2px;height:2px;
   border-radius:50%;
-  box-shadow:0 0 7px #fff;
-  animation:twinkle 3s infinite alternate;
+  background:#fff;
+  box-shadow:0 0 8px #fff;
+  animation:shine 2.5s infinite alternate;
 }
 
-@keyframes twinkle{
+@keyframes shine{
   from{opacity:.15;transform:scale(.7)}
-  to{opacity:1;transform:scale(1.5)}
+  to{opacity:1;transform:scale(1.6)}
 }
 
 .confetti{
   position:absolute;
-  top:-15px;
-  width:3px;
-  height:9px;
+  top:-20px;
+  width:3px;height:9px;
   animation:fall linear infinite;
 }
 
 @keyframes fall{
-  to{
-    transform:translateY(110vh) rotate(700deg);
-    opacity:0;
-  }
+  to{transform:translateY(110vh) rotate(600deg);opacity:0}
 }
 
-main{position:relative;z-index:1}
-
-.screen{
-  min-height:100vh;
-  min-height:100svh;
-  display:flex;
-  justify-content:center;
+.page{
+  position:fixed;
+  inset:0;
+  display:none;
   align-items:center;
+  justify-content:center;
   text-align:center;
-  padding:35px 18px;
+  padding:25px;
+  opacity:0;
+  transition:opacity .6s ease;
 }
 
-.inner{
+.page.active{
+  display:flex;
+  opacity:1;
+}
+
+.content{
   width:100%;
-  max-width:500px;
-  margin:auto;
+  max-width:470px;
+  animation:appear .8s ease;
 }
 
-.script{
-  font-family:'Great Vibes',cursive;
-  font-weight:400;
+@keyframes appear{
+  from{transform:translateY(20px);opacity:0}
+  to{transform:translateY(0);opacity:1}
 }
 
-/* COUNTDOWN */
+.script{font-family:'Great Vibes',cursive}
 
-.year{
-  font-size:80px;
-  letter-spacing:15px;
-  padding-left:15px;
-  line-height:1;
+button{
+  border:1px solid #c99b83;
+  color:#f9e8dc;
+  background:linear-gradient(135deg,#6b2031,#39000d);
+  padding:12px 30px;
+  border-radius:30px;
+  font-family:inherit;
+  font-size:17px;
+  cursor:pointer;
+  margin:10px 5px;
+  box-shadow:0 5px 20px #16000655;
+  transition:.3s;
 }
 
-.year-label{
+button:active{transform:scale(.95)}
+
+.small-label{
   font-size:10px;
-  letter-spacing:7px;
-  color:#c5a29c;
+  letter-spacing:6px;
+  color:#c7a49d;
   margin-top:12px;
 }
 
-.count-title{
-  font-size:43px;
-  margin:12px 0 25px;
+/* PAGE 1 */
+
+.year{
+  font-size:85px;
+  letter-spacing:15px;
+  padding-left:15px;
 }
 
-.countdown{
+.count-title{
+  font-size:45px;
+  margin:15px 0 25px;
+}
+
+.timer{
   display:flex;
   justify-content:center;
-  align-items:flex-start;
-  gap:12px;
+  gap:13px;
 }
 
-.unit b{
-  display:block;
+.timer b{
   font-size:27px;
   font-weight:400;
-  letter-spacing:3px;
+  display:block;
 }
 
-.unit small{
+.timer small{
   display:block;
   font-size:9px;
-  letter-spacing:3px;
-  color:#c4a5a0;
-  margin-top:5px;
+  letter-spacing:2px;
+  color:#c5a49d;
 }
 
-.colon{
-  font-size:25px;
-}
+.timer span{font-size:23px}
 
-.count-note{
-  margin-top:30px;
-  font-size:13px;
-  color:#c3a5a0;
-}
-
-/* HAPPY NEW YEAR */
+/* PAGE 2 */
 
 .happy{
-  font-size:clamp(70px,15vw,105px);
-  line-height:.95;
-  text-shadow:0 0 25px #e5b2a522;
+  font-size:clamp(70px,16vw,110px);
+  line-height:.9;
+  text-shadow:0 0 25px #ffb4c533;
 }
 
 .happy span{display:block}
 
-/* ENVELOPE */
-
-.gift-title{
-  font-size:35px;
-  margin-bottom:25px;
+.subtitle{
+  font-size:22px;
+  margin-top:25px;
+  color:#e3bcb4;
 }
+
+/* PAGE 3 ENVELOPE */
 
 .envelope{
-  width:255px;
-  height:185px;
   position:relative;
-  margin:auto;
+  width:260px;
+  height:180px;
+  margin:30px auto;
   cursor:pointer;
-  filter:drop-shadow(0 15px 20px #15000699);
+  filter:drop-shadow(0 15px 20px #16000699);
 }
 
-.envelope-base{
+.env-base{
   position:absolute;
   inset:0;
-  background:linear-gradient(145deg,#5a1023,#300008);
-  border:1px solid #96616a;
-  overflow:hidden;
+  background:linear-gradient(145deg,#69182b,#35000b);
+  border:1px solid #b27b80;
 }
 
-.envelope-base:before{
+.env-base:before{
   content:"";
   position:absolute;
   inset:0;
   background:
-    linear-gradient(35deg,transparent 49%,#87404e 50%,transparent 51%),
-    linear-gradient(145deg,transparent 49%,#87404e 50%,transparent 51%);
-}
-
-.ornament{
-  position:absolute;
-  inset:7px;
-  width:calc(100% - 14px);
-  height:calc(100% - 14px);
-  z-index:2;
-  pointer-events:none;
+  linear-gradient(35deg,transparent 49%,#9a5360 50%,transparent 51%),
+  linear-gradient(145deg,transparent 49%,#9a5360 50%,transparent 51%);
 }
 
 .flap{
   position:absolute;
   inset:0 0 auto;
-  height:58%;
-  background:linear-gradient(145deg,#75233a,#3b0613);
+  height:60%;
+  background:linear-gradient(145deg,#842d42,#4b0919);
   clip-path:polygon(0 0,100% 0,50% 100%);
   transform-origin:top;
-  transition:transform .9s ease;
+  transition:transform 1s;
   z-index:3;
 }
 
-.wax{
+.seal{
   position:absolute;
-  z-index:4;
-  left:50%;
-  top:51%;
-  transform:translate(-50%,-50%);
-  width:45px;
-  height:45px;
+  width:46px;height:46px;
+  background:radial-gradient(circle at 30% 25%,#d18b73,#77283a);
+  border:2px solid #c99b83;
   border-radius:50%;
-  background:radial-gradient(circle at 35% 25%,#c47b69,#76283a);
-  border:2px solid #c69a82;
-  box-shadow:0 0 0 3px #3a0712;
+  top:48%;left:50%;
+  transform:translate(-50%,-50%);
+  z-index:4;
 }
 
-.wax:after{
+.seal:after{
   content:"♥";
-  color:#f0cdb4;
-  font-size:21px;
   position:absolute;
-  inset:8px;
+  inset:9px;
+  color:#f5d5bd;
+  font-size:20px;
 }
 
-.envelope.open .flap{
-  transform:rotateX(180deg);
-}
-
-.open-hint{
-  margin-top:20px;
-  font-size:10px;
-  letter-spacing:5px;
-  color:#c4a09d;
-}
+.envelope.open .flap{transform:rotateX(180deg)}
 
 .letter{
   display:none;
-  position:relative;
-  max-width:390px;
-  margin:25px auto 0;
-  padding:35px 25px;
-  background:linear-gradient(145deg,#fff5e9,#e9d6c5);
-  color:#632b37;
-  box-shadow:0 15px 35px #12000599;
+  background:#f5e9dc;
+  color:#642d3a;
+  padding:35px 23px;
+  max-width:360px;
+  margin:15px auto;
+  box-shadow:0 10px 30px #15000699;
+  line-height:1.7;
+  font-size:20px;
 }
 
-.letter:before{
-  content:"";
-  position:absolute;
-  inset:9px;
-  border:1px solid #c2a18c;
+.letter.show{display:block;animation:appear .8s}
+
+/* PHOTOS */
+
+.photo-title{
+  font-size:37px;
+  margin-bottom:25px;
 }
 
-.letter.show{
-  display:block;
-  animation:letterOpen .8s ease both;
-}
-
-@keyframes letterOpen{
-  from{opacity:0;transform:translateY(20px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-.letter p{
-  font-size:19px;
-  line-height:1.6;
-  position:relative;
-}
-
-.signature{
-  margin-top:22px;
-  font-size:11px;
-  letter-spacing:5px;
-}
-
-/* MUSIC */
-
-.song-card{
-  max-width:430px;
+.photo{
+  width:min(72vw,285px);
+  padding:10px 10px 0;
+  background:#f8eee5;
   margin:auto;
-  display:flex;
-  align-items:center;
-  gap:15px;
-  padding:13px;
-  border:1px solid #75404b;
-  border-radius:13px;
-  background:linear-gradient(135deg,#4b0a19,#35000c);
-  text-align:left;
-}
-
-.song-cover{
-  width:85px;
-  height:85px;
-  object-fit:cover;
-  border-radius:8px;
-  background:#75404b;
-}
-
-.song-info{flex:1;min-width:0}
-
-.song-name{font-size:28px}
-
-.song-sub{
-  font-size:10px;
-  letter-spacing:2px;
-  color:#c3a5a0;
-}
-
-audio{
-  width:100%;
-  height:30px;
-  margin-top:8px;
-}
-
-/* MEMORIES */
-
-.memory-title{
-  font-size:38px;
-  margin-bottom:28px;
-}
-
-.photo-frame{
-  width:min(70vw,270px);
-  margin:auto;
-  padding:9px 9px 0;
-  background:#f7f0e8;
-  box-shadow:0 10px 25px #10000599;
+  box-shadow:0 12px 30px #10000599;
   transform:rotate(-1deg);
 }
 
-.photo-frame img{
-  display:block;
+.photo img{
   width:100%;
   aspect-ratio:3/4;
   object-fit:cover;
-  background:#d8c9bd;
+  display:block;
+  background:#d9c6bb;
 }
 
-.photo-frame figcaption{
+.photo .caption{
   height:48px;
   display:flex;
-  align-items:center;
   justify-content:center;
-  color:#8c4b53;
+  align-items:center;
+  color:#8b4655;
   font-size:29px;
 }
 
-.memory-screen:nth-of-type(even) .photo-frame{
-  transform:rotate(1deg);
+.photo-buttons{
+  margin-top:23px;
 }
 
 /* END */
 
-.end-small{
-  font-size:25px;
-  color:#d3b7ad;
-}
-
 .end-title{
-  font-size:clamp(45px,10vw,65px);
-  margin-top:10px;
+  font-size:clamp(48px,12vw,70px);
+  line-height:1.1;
 }
 
-.end-note{
-  font-size:13px;
-  color:#c3a5a0;
-  margin-top:10px;
+.end-sub{
+  font-size:20px;
+  color:#d7b7ae;
+  margin-top:15px;
 }
 
-footer{
-  position:relative;
-  z-index:1;
-  text-align:center;
-  padding:20px;
-  color:#947477;
+.page-number{
+  position:absolute;
+  bottom:25px;
+  left:0;right:0;
+  color:#b18c8c;
   font-size:10px;
   letter-spacing:4px;
-}
-
-@media(max-width:380px){
-  .year{font-size:65px}
-  .countdown{gap:7px}
-  .unit b{font-size:23px}
-  .envelope{width:230px;height:170px}
 }
 </style>
 </head>
 
 <body>
 
-<div id="sky"></div>
+<div id="bg"></div>
+<div id="stars"></div>
 
-<main>
+<!-- MUSIC HIDDEN -->
+<audio id="music" loop>
+  <source src="music/song.mp3" type="audio/mpeg">
+</audio>
 
-<!-- COUNTDOWN -->
-<section class="screen">
-  <div class="inner">
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+  <div class="content">
     <div class="year">2027</div>
-    <div class="year-label">N E W &nbsp; Y E A R</div>
+    <div class="small-label">NEW YEAR</div>
     <div class="script count-title">Countdown</div>
 
-    <div class="countdown">
-      <div class="unit">
-        <b id="days">00</b>
-        <small>DAYS</small>
-      </div>
-      <span class="colon">:</span>
-      <div class="unit">
-        <b id="hours">00</b>
-        <small>HOURS</small>
-      </div>
-      <span class="colon">:</span>
-      <div class="unit">
-        <b id="minutes">00</b>
-        <small>MINUTES</small>
-      </div>
-      <span class="colon">:</span>
-      <div class="unit">
-        <b id="seconds">00</b>
-        <small>SECONDS</small>
-      </div>
+    <div class="timer">
+      <div><b id="days">00</b><small>DAYS</small></div>
+      <span>:</span>
+      <div><b id="hours">00</b><small>HOURS</small></div>
+      <span>:</span>
+      <div><b id="minutes">00</b><small>MINUTES</small></div>
+      <span>:</span>
+      <div><b id="seconds">00</b><small>SECONDS</small></div>
     </div>
 
-    <div class="count-note">
-      A new year, a new beginning...
-    </div>
+    <p class="subtitle">A beautiful year is waiting...</p>
+    <button onclick="nextPage(2)">Start our story ♥</button>
   </div>
+  <div class="page-number">01 / 09</div>
 </section>
 
-<!-- GREETING -->
-<section class="screen">
-  <div class="inner">
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+  <div class="content">
     <h1 class="script happy">
       <span>Happy</span>
       <span>New Year</span>
     </h1>
+    <p class="subtitle">Welcome to 2027 ❤️</p>
+    <button onclick="nextPage(3)">Continue</button>
   </div>
+  <div class="page-number">02 / 09</div>
 </section>
 
-<!-- LETTER -->
-<section class="screen">
-  <div class="inner">
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+  <div class="content">
+    <div class="script" style="font-size:40px">A little surprise</div>
 
-    <div class="script gift-title">A little gift for you</div>
-
-    <div class="envelope" id="envelope"
-         onclick="openLetter()">
-
-      <div class="envelope-base"></div>
-
-      <svg class="ornament" viewBox="0 0 240 174">
-        <g fill="none" stroke="#b27b80" stroke-width="1">
-          <path d="M12 12h38c-15 10-15 25 0 35-16-2-28 8-26 23"/>
-          <path d="M228 12h-38c15 10 15 25 0 35 16-2 28 8 26 23"/>
-          <path d="M12 162h38c-15-10-15-25 0-35-16 2-28-8-26-23"/>
-          <path d="M228 162h-38c15-10 15-25 0-35 16 2 28-8 26-23"/>
-          <path d="M110 14c-10 8-10 18 0 25m20-25c10 8 10 18 0 25"/>
-          <path d="M110 160c-10-8-10-18 0-25m20 25c10-8 10-18 0-25"/>
-        </g>
-      </svg>
-
+    <div class="envelope" id="envelope" onclick="openLetter()">
+      <div class="env-base"></div>
       <div class="flap"></div>
-      <div class="wax"></div>
+      <div class="seal"></div>
     </div>
 
-    <div class="open-hint" id="hint">TAP TO OPEN</div>
+    <p id="hint" class="small-label">TAP THE ENVELOPE</p>
 
     <div class="letter" id="letter">
-      <p>
-        This past year went by so fast,<br>
-        but every moment has a place<br>
-        in my heart.<br><br>
-        Thank you for being part of it.<br>
-        I wish you a beautiful year<br>
-        full of love and happiness.
-      </p>
-      <div class="script signature">With Love ♥</div>
+      My favorite part of this year<br>
+      is every beautiful memory.<br><br>
+      I hope we make many more.<br>
+      Happy New Year, my love ❤️
     </div>
 
+    <button onclick="nextPage(4)">Continue ♥</button>
   </div>
-</section>
-
-<!-- MUSIC -->
-<section class="screen">
-  <div class="inner">
-
-    <div class="song-card">
-
-      <img class="song-cover"
-           src="images/song-cover.jpg"
-           alt="Song cover">
-
-      <div class="song-info">
-        <div class="script song-name">Our song</div>
-        <div class="song-sub">A SPECIAL MEMORY</div>
-
-        <audio controls>
-          <source src="music/song.mp3" type="audio/mpeg">
-        </audio>
-      </div>
-
-    </div>
-
-  </div>
+  <div class="page-number">03 / 09</div>
 </section>
 
 <!-- PHOTO 1 -->
-<section class="screen memory-screen">
-  <div class="inner">
-    <h2 class="script memory-title">Our Memories</h2>
-    <figure class="photo-frame">
+<section class="page" id="p4">
+  <div class="content">
+    <h2 class="script photo-title">Our Memories</h2>
+    <figure class="photo">
       <img src="images/photo1.jpg" alt="Memory 1">
-      <figcaption class="script">January</figcaption>
+      <figcaption class="script caption">January</figcaption>
     </figure>
+    <div class="photo-buttons">
+      <button onclick="nextPage(3)">Back</button>
+      <button onclick="nextPage(5)">Next ♥</button>
+    </div>
   </div>
+  <div class="page-number">04 / 09</div>
 </section>
 
 <!-- PHOTO 2 -->
-<section class="screen memory-screen">
-  <div class="inner">
-    <h2 class="script memory-title">Our Memories</h2>
-    <figure class="photo-frame">
+<section class="page" id="p5">
+  <div class="content">
+    <h2 class="script photo-title">A beautiful moment</h2>
+    <figure class="photo">
       <img src="images/photo2.jpg" alt="Memory 2">
-      <figcaption class="script">March</figcaption>
+      <figcaption class="script caption">March</figcaption>
     </figure>
+    <div class="photo-buttons">
+      <button onclick="nextPage(4)">Back</button>
+      <button onclick="nextPage(6)">Next ♥</button>
+    </div>
   </div>
+  <div class="page-number">05 / 09</div>
 </section>
 
 <!-- PHOTO 3 -->
-<section class="screen memory-screen">
-  <div class="inner">
-    <h2 class="script memory-title">Our Memories</h2>
-    <figure class="photo-frame">
+<section class="page" id="p6">
+  <div class="content">
+    <h2 class="script photo-title">Moments to remember</h2>
+    <figure class="photo">
       <img src="images/photo3.jpg" alt="Memory 3">
-      <figcaption class="script">June</figcaption>
+      <figcaption class="script caption">June</figcaption>
     </figure>
+    <div class="photo-buttons">
+      <button onclick="nextPage(5)">Back</button>
+      <button onclick="nextPage(7)">Next ♥</button>
+    </div>
   </div>
+  <div class="page-number">06 / 09</div>
 </section>
 
 <!-- PHOTO 4 -->
-<section class="screen memory-screen">
-  <div class="inner">
-    <h2 class="script memory-title">Our Memories</h2>
-    <figure class="photo-frame">
+<section class="page" id="p7">
+  <div class="content">
+    <h2 class="script photo-title">Forever in my heart</h2>
+    <figure class="photo">
       <img src="images/photo4.jpg" alt="Memory 4">
-      <figcaption class="script">September</figcaption>
+      <figcaption class="script caption">September</figcaption>
     </figure>
+    <div class="photo-buttons">
+      <button onclick="nextPage(6)">Back</button>
+      <button onclick="nextPage(8)">Next ♥</button>
+    </div>
   </div>
+  <div class="page-number">07 / 09</div>
 </section>
 
 <!-- PHOTO 5 -->
-<section class="screen memory-screen">
-  <div class="inner">
-    <h2 class="script memory-title">Our Memories</h2>
-    <figure class="photo-frame">
+<section class="page" id="p8">
+  <div class="content">
+    <h2 class="script photo-title">One more memory</h2>
+    <figure class="photo">
       <img src="images/photo5.jpg" alt="Memory 5">
-      <figcaption class="script">December</figcaption>
+      <figcaption class="script caption">December</figcaption>
     </figure>
-  </div>
-</section>
-
-<!-- ENDING -->
-<section class="screen">
-  <div class="inner">
-    <div class="script end-small">Made with love for you</div>
-    <div class="end-title">Welcome 2027</div>
-    <div class="end-note">
-      I hope this year brings you endless happiness ♥
+    <div class="photo-buttons">
+      <button onclick="nextPage(7)">Back</button>
+      <button onclick="nextPage(9)">The End ♥</button>
     </div>
   </div>
+  <div class="page-number">08 / 09</div>
 </section>
 
-</main>
-
-<footer>MADE WITH LOVE ♥</footer>
+<!-- FINAL PAGE -->
+<section class="page" id="p9">
+  <div class="content">
+    <div class="script" style="font-size:30px">Made with love</div>
+    <div class="script end-title">Welcome 2027</div>
+    <p class="end-sub">To more memories, more smiles, and more love ❤️</p>
+    <button onclick="nextPage(1)">Start Again</button>
+  </div>
+  <div class="page-number">09 / 09</div>
+</section>
 
 <script>
 
 /* STARS */
-const sky = document.getElementById("sky");
+const stars=document.getElementById("stars");
 
 for(let i=0;i<120;i++){
-  const star=document.createElement("i");
-  star.className="star";
-  star.style.left=Math.random()*100+"%";
-  star.style.top=Math.random()*100+"%";
-  star.style.animationDuration=(1.5+Math.random()*4)+"s";
-  star.style.animationDelay=(-Math.random()*5)+"s";
-  sky.appendChild(star);
+  const s=document.createElement("i");
+  s.className="star";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*4+"s";
+  stars.appendChild(s);
 }
 
 /* CONFETTI */
 const colors=["#e8c7a8","#d6a7a4","#f0e1d4","#b98672"];
 
-for(let i=0;i<85;i++){
-  const piece=document.createElement("i");
-  piece.className="confetti";
-  piece.style.left=Math.random()*100+"%";
-  piece.style.background=colors[i%colors.length];
-  piece.style.animationDuration=(7+Math.random()*9)+"s";
-  piece.style.animationDelay=(-Math.random()*14)+"s";
-  sky.appendChild(piece);
+for(let i=0;i<65;i++){
+  const c=document.createElement("i");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"%";
+  c.style.background=colors[i%colors.length];
+  c.style.animationDuration=(7+Math.random()*9)+"s";
+  c.style.animationDelay=(-Math.random()*12)+"s";
+  document.body.appendChild(c);
+}
+
+/* PAGE NAVIGATION */
+let currentPage=1;
+let musicStarted=false;
+
+function nextPage(n){
+
+  document.getElementById("p"+currentPage).classList.remove("active");
+
+  currentPage=n;
+
+  const page=document.getElementById("p"+n);
+  page.classList.add("active");
+
+  window.scrollTo(0,0);
+
+  // Start hidden music after the first user interaction
+  if(!musicStarted){
+    const music=document.getElementById("music");
+    music.volume=0.65;
+    music.play().then(()=>{
+      musicStarted=true;
+    }).catch(()=>{});
+  }
 }
 
 /* COUNTDOWN */
 function updateCountdown(){
 
   const target=new Date(2027,0,1,0,0,0).getTime();
-  const now=Date.now();
-  const remaining=Math.max(0,target-now);
+  const left=Math.max(0,target-Date.now());
 
-  const d=Math.floor(remaining/86400000);
-  const h=Math.floor(remaining/3600000)%24;
-  const m=Math.floor(remaining/60000)%60;
-  const s=Math.floor(remaining/1000)%60;
+  document.getElementById("days").textContent=
+    String(Math.floor(left/86400000)).padStart(2,"0");
 
-  document.getElementById("days").textContent=String(d).padStart(2,"0");
-  document.getElementById("hours").textContent=String(h).padStart(2,"0");
-  document.getElementById("minutes").textContent=String(m).padStart(2,"0");
-  document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+  document.getElementById("hours").textContent=
+    String(Math.floor(left/3600000)%24).padStart(2,"0");
+
+  document.getElementById("minutes").textContent=
+    String(Math.floor(left/60000)%60).padStart(2,"0");
+
+  document.getElementById("seconds").textContent=
+    String(Math.floor(left/1000)%60).padStart(2,"0");
 }
 
 updateCountdown();
@@ -635,9 +537,7 @@ function openLetter(){
 
   document.getElementById("letter").classList.add("show");
 
-  document.getElementById("hint").textContent=
-  "A MESSAGE JUST FOR YOU ♥";
-
+  document.getElementById("hint").textContent="A MESSAGE FOR YOU ♥";
 }
 
 </script>
