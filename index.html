@@ -63,7 +63,7 @@ body{
   align-items:center;
   justify-content:center;
   text-align:center;
-  padding:20px;
+  padding:20px 20px 76px;
   opacity:0;
   transition:opacity .45s ease;
 }
@@ -111,16 +111,26 @@ button{
 
 button:active{transform:scale(.95)}
 
-.music-toggle{
+/* SMALL BOTTOM MUSIC BUTTON */
+.music-mini{
   position:fixed;
-  top:16px;
-  right:16px;
-  z-index:20;
-  padding:8px 14px;
+  bottom:18px;
+  right:18px;
+  z-index:30;
+  width:40px;
+  height:40px;
+  padding:0;
   margin:0;
-  font-size:13px;
-  border-radius:20px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+  background:rgba(74,10,25,.78);
+  border:1px solid rgba(201,155,131,.65);
   backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  box-shadow:0 6px 18px rgba(0,0,0,.45);
 }
 
 .small-label{
@@ -178,6 +188,7 @@ button:active{transform:scale(.95)}
   font-size:22px;
   margin-top:25px;
   color:#e3bcb4;
+  white-space:nowrap;
 }
 
 /* PAGE 3 ENVELOPE */
@@ -186,7 +197,7 @@ button:active{transform:scale(.95)}
   position:relative;
   width:260px;
   height:180px;
-  margin:24px auto;
+  margin:22px auto 14px;
   cursor:pointer;
   filter:drop-shadow(0 15px 20px #16000699);
 }
@@ -239,22 +250,37 @@ button:active{transform:scale(.95)}
 
 .envelope.open .flap{transform:rotateX(180deg)}
 
+/* GRADUAL SLIDE-DOWN LETTER */
+.letter-wrap{
+  max-width:395px;
+  margin:0 auto 12px;
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  transform:translateY(-28px);
+  transition:
+    max-height 1.15s cubic-bezier(.22,.9,.36,1),
+    opacity .85s ease .15s,
+    transform 1.05s cubic-bezier(.22,.9,.36,1);
+}
+
+.letter-wrap.show{
+  max-height:460px;
+  opacity:1;
+  transform:translateY(0);
+}
+
 .letter{
-  display:none;
   position:relative;
   background:linear-gradient(160deg,#fbf2e7,#ead7c5);
   color:#642d3a;
-  padding:28px 22px 22px;
-  max-width:395px;
-  margin:14px auto;
+  padding:26px 22px 20px;
   border-radius:12px;
   box-shadow:0 14px 34px #150006aa;
   line-height:1.75;
   font-size:19px;
   border:1px solid #d2b49f;
 }
-
-.letter.show{display:block;animation:slideInLeft .65s ease}
 
 .lang-switch{
   display:inline-flex;
@@ -333,11 +359,16 @@ button:active{transform:scale(.95)}
   font-size:20px;
   color:#d7b7ae;
   margin-top:15px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  flex-wrap:wrap;
 }
 
 .page-number{
   position:absolute;
-  bottom:20px;
+  bottom:22px;
   left:0;right:0;
   color:#b18c8c;
   font-size:10px;
@@ -351,7 +382,7 @@ button:active{transform:scale(.95)}
 <div id="bg"></div>
 <div id="stars"></div>
 
-<button class="music-toggle" id="musicBtn" type="button" onclick="toggleMusic()">♪ Play</button>
+<button class="music-mini" id="musicBtn" type="button" onclick="toggleMusic()" aria-label="Toggle music">♪</button>
 
 <!-- MUSIC HIDDEN -->
 <audio id="music" loop preload="auto">
@@ -388,7 +419,7 @@ button:active{transform:scale(.95)}
       <span>Happy</span>
       <span>New Year</span>
     </h1>
-    <p class="subtitle">Welcome to 2027 ❤️</p>
+    <p class="subtitle">Welcome to 2027 with you ❤️</p>
     <button onclick="nextPage(3, false)">Continue</button>
   </div>
   <div class="page-number">02 / 09</div>
@@ -407,23 +438,25 @@ button:active{transform:scale(.95)}
 
     <p id="hint" class="small-label">TAP THE ENVELOPE</p>
 
-    <div class="letter" id="letter">
-      <div id="letterEn" style="font-family:'Cormorant Garamond',serif;font-size:21px;">
-        My favorite part of this year<br>
-        is every beautiful memory.<br><br>
-        I hope we make many more.<br>
-        Happy New Year, my love ❤️
-      </div>
-      <div id="letterAr" dir="rtl" style="display:none;font-family:'Cairo',sans-serif;font-size:17px;">
-        أحلى حاجة في السنة دي<br>
-        هي كل ذكرى جميلة جمعتنا.<br><br>
-        يارب نعمل ذكريات أكتر وأحلى.<br>
-        كل سنة وإنتِ طيبة يا حبيبتي ❤️
-      </div>
+    <div class="letter-wrap" id="letterWrap">
+      <div class="letter" id="letter">
+        <div id="letterEn" style="font-family:'Cormorant Garamond',serif;font-size:21px;">
+          My favorite part of this year<br>
+          is every beautiful memory.<br><br>
+          I hope we make many more.<br>
+          Happy New Year, my love ❤️
+        </div>
+        <div id="letterAr" dir="rtl" style="display:none;font-family:'Cairo',sans-serif;font-size:17px;">
+          أحلى حاجة في السنة دي<br>
+          هي كل ذكرى جميلة جمعتنا.<br><br>
+          يارب نعمل ذكريات أكتر وأحلى.<br>
+          كل سنة وإنتِ طيبة يا حبيبتي ❤️
+        </div>
 
-      <div class="lang-switch">
-        <button class="lang-btn active" id="btnEn" type="button" onclick="setLetterLang('en')">English</button>
-        <button class="lang-btn" id="btnAr" type="button" onclick="setLetterLang('ar')">عربي</button>
+        <div class="lang-switch">
+          <button class="lang-btn active" id="btnEn" type="button" onclick="setLetterLang('en')">English</button>
+          <button class="lang-btn" id="btnAr" type="button" onclick="setLetterLang('ar')">عربي</button>
+        </div>
       </div>
     </div>
 
@@ -554,13 +587,14 @@ for(let i=0;i<65;i++){
 const music=document.getElementById("music");
 const musicBtn=document.getElementById("musicBtn");
 let musicStarted=false;
+let manualPaused=false;
 
 function updateMusicBtn(){
-  musicBtn.textContent=music.paused?"♪ Play":"❚❚ Pause";
+  musicBtn.textContent=music.paused?"♪":"❚❚";
 }
 
 function startMusicOnce(){
-  if(musicStarted)return;
+  if(musicStarted || manualPaused)return;
   music.volume=0.65;
   music.play().then(()=>{
     musicStarted=true;
@@ -570,21 +604,27 @@ function startMusicOnce(){
 
 function toggleMusic(){
   if(music.paused){
+    manualPaused=false;
     music.volume=0.65;
     music.play().then(()=>{
       musicStarted=true;
       updateMusicBtn();
     }).catch(()=>{
-      musicBtn.textContent="♪ No Audio";
+      musicBtn.textContent="!";
     });
   }else{
+    manualPaused=true;
     music.pause();
     updateMusicBtn();
   }
 }
 
+document.addEventListener("pointerdown",()=>{
+  startMusicOnce();
+},{once:true,passive:true});
+
 music.addEventListener("error",()=>{
-  musicBtn.textContent="♪ Missing mp3";
+  musicBtn.textContent="!";
 });
 
 /* PAGE NAVIGATION */
@@ -643,7 +683,7 @@ setInterval(updateCountdown,1000);
 /* OPEN LETTER & LANGUAGE */
 function openLetter(){
   document.getElementById("envelope").classList.add("open");
-  document.getElementById("letter").classList.add("show");
+  document.getElementById("letterWrap").classList.add("show");
   document.getElementById("hint").textContent="A MESSAGE FOR YOU ♥";
   startMusicOnce();
 }
