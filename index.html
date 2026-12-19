@@ -197,7 +197,7 @@ button:active{transform:scale(.95)}
   position:relative;
   width:260px;
   height:180px;
-  margin:22px auto 14px;
+  margin:22px auto 12px;
   cursor:pointer;
   filter:drop-shadow(0 15px 20px #16000699);
 }
@@ -225,7 +225,7 @@ button:active{transform:scale(.95)}
   background:linear-gradient(145deg,#842d42,#4b0919);
   clip-path:polygon(0 0,100% 0,50% 100%);
   transform-origin:top;
-  transition:transform 1s;
+  transition:transform .85s cubic-bezier(.4,0,.2,1);
   z-index:3;
 }
 
@@ -238,6 +238,7 @@ button:active{transform:scale(.95)}
   top:48%;left:50%;
   transform:translate(-50%,-50%);
   z-index:4;
+  transition:transform .45s ease;
 }
 
 .seal:after{
@@ -249,44 +250,76 @@ button:active{transform:scale(.95)}
 }
 
 .envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{transform:translate(-50%,-50%) scale(.92)}
 
-/* GRADUAL SLIDE-DOWN LETTER */
+/* SMOOTH COLLAPSIBLE LETTER */
 .letter-wrap{
-  max-width:395px;
-  margin:0 auto 12px;
-  max-height:0;
-  overflow:hidden;
-  opacity:0;
-  transform:translateY(-28px);
-  transition:
-    max-height 1.15s cubic-bezier(.22,.9,.36,1),
-    opacity .85s ease .15s,
-    transform 1.05s cubic-bezier(.22,.9,.36,1);
+  display:grid;
+  grid-template-rows:0fr;
+  max-width:400px;
+  margin:10px auto 12px;
+  transition:grid-template-rows .85s cubic-bezier(.22,.9,.36,1);
 }
 
 .letter-wrap.show{
-  max-height:460px;
-  opacity:1;
-  transform:translateY(0);
+  grid-template-rows:1fr;
+}
+
+.letter-clip{
+  overflow:hidden;
+  padding:4px 2px 12px;
 }
 
 .letter{
   position:relative;
-  background:linear-gradient(160deg,#fbf2e7,#ead7c5);
-  color:#642d3a;
-  padding:26px 22px 20px;
-  border-radius:12px;
-  box-shadow:0 14px 34px #150006aa;
-  line-height:1.75;
+  background:
+    radial-gradient(circle at top left,rgba(201,155,131,.18),transparent 55%),
+    radial-gradient(circle at bottom right,rgba(120,38,58,.12),transparent 55%),
+    linear-gradient(160deg,#fff7ee,#ebd5c1);
+  color:#5f2634;
+  padding:30px 24px 22px;
+  border-radius:14px;
+  box-shadow:0 16px 38px rgba(15,0,5,.65),inset 0 0 0 1px rgba(194,151,126,.55);
+  line-height:1.78;
   font-size:19px;
-  border:1px solid #d2b49f;
+  opacity:0;
+  transform:translateY(-26px) scale(.97);
+  transition:opacity .65s ease,transform .8s cubic-bezier(.22,.9,.36,1);
+}
+
+.letter::before{
+  content:"✦";
+  position:absolute;
+  top:10px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:12px;
+  color:#b4816f;
+  opacity:.85;
+}
+
+.letter::after{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid rgba(178,123,128,.35);
+  border-radius:10px;
+  pointer-events:none;
+}
+
+.letter-wrap.show .letter{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  transition-delay:.12s;
 }
 
 .lang-switch{
+  position:relative;
+  z-index:2;
   display:inline-flex;
   gap:6px;
   margin-top:16px;
-  background:#642d3a14;
+  background:rgba(100,45,58,.08);
   padding:4px;
   border-radius:20px;
 }
@@ -359,11 +392,14 @@ button:active{transform:scale(.95)}
   font-size:20px;
   color:#d7b7ae;
   margin-top:15px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  flex-wrap:wrap;
+  white-space:nowrap;
+}
+
+.end-with-you{
+  font-size:22px;
+  color:#f4d8cf;
+  margin-top:8px;
+  white-space:nowrap;
 }
 
 .page-number{
@@ -419,7 +455,7 @@ button:active{transform:scale(.95)}
       <span>Happy</span>
       <span>New Year</span>
     </h1>
-    <p class="subtitle">Welcome to 2027 with you ❤️</p>
+    <p class="subtitle">Welcome with me in 2027 ❤️</p>
     <button onclick="nextPage(3, false)">Continue</button>
   </div>
   <div class="page-number">02 / 09</div>
@@ -430,7 +466,7 @@ button:active{transform:scale(.95)}
   <div class="content">
     <div class="script" style="font-size:40px">A little surprise</div>
 
-    <div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="envelope" id="envelope" onclick="toggleLetter()">
       <div class="env-base"></div>
       <div class="flap"></div>
       <div class="seal"></div>
@@ -439,23 +475,25 @@ button:active{transform:scale(.95)}
     <p id="hint" class="small-label">TAP THE ENVELOPE</p>
 
     <div class="letter-wrap" id="letterWrap">
-      <div class="letter" id="letter">
-        <div id="letterEn" style="font-family:'Cormorant Garamond',serif;font-size:21px;">
-          My favorite part of this year<br>
-          is every beautiful memory.<br><br>
-          I hope we make many more.<br>
-          Happy New Year, my love ❤️
-        </div>
-        <div id="letterAr" dir="rtl" style="display:none;font-family:'Cairo',sans-serif;font-size:17px;">
-          أحلى حاجة في السنة دي<br>
-          هي كل ذكرى جميلة جمعتنا.<br><br>
-          يارب نعمل ذكريات أكتر وأحلى.<br>
-          كل سنة وإنتِ طيبة يا حبيبتي ❤️
-        </div>
+      <div class="letter-clip">
+        <div class="letter" id="letter">
+          <div id="letterEn" style="position:relative;z-index:2;font-family:'Cormorant Garamond',serif;font-size:21px;">
+            My favorite part of this year<br>
+            is every beautiful memory.<br><br>
+            I hope we make many more.<br>
+            Happy New Year, my love ❤️
+          </div>
+          <div id="letterAr" dir="rtl" style="position:relative;z-index:2;display:none;font-family:'Cairo',sans-serif;font-size:17px;">
+            أحلى حاجة في السنة دي<br>
+            هي كل ذكرى جميلة جمعتنا.<br><br>
+            يارب نعمل ذكريات أكتر وأحلى.<br>
+            كل سنة وإنتِ طيبة يا حبيبتي ❤️
+          </div>
 
-        <div class="lang-switch">
-          <button class="lang-btn active" id="btnEn" type="button" onclick="setLetterLang('en')">English</button>
-          <button class="lang-btn" id="btnAr" type="button" onclick="setLetterLang('ar')">عربي</button>
+          <div class="lang-switch">
+            <button class="lang-btn active" id="btnEn" type="button" onclick="setLetterLang('en')">English</button>
+            <button class="lang-btn" id="btnAr" type="button" onclick="setLetterLang('ar')">عربي</button>
+          </div>
         </div>
       </div>
     </div>
@@ -551,6 +589,7 @@ button:active{transform:scale(.95)}
     <div class="script" style="font-size:30px">Made with love</div>
     <div class="script end-title">Welcome 2027</div>
     <p class="end-sub">To more memories, more smiles, and more love ❤️</p>
+    <p class="end-with-you">Welcome with me in 2027 ❤️</p>
     <button onclick="nextPage(1, true)">Start Again</button>
   </div>
   <div class="page-number">09 / 09</div>
@@ -680,11 +719,18 @@ function updateCountdown(){
 updateCountdown();
 setInterval(updateCountdown,1000);
 
-/* OPEN LETTER & LANGUAGE */
-function openLetter(){
-  document.getElementById("envelope").classList.add("open");
-  document.getElementById("letterWrap").classList.add("show");
-  document.getElementById("hint").textContent="A MESSAGE FOR YOU ♥";
+/* OPEN / CLOSE LETTER & LANGUAGE */
+let letterOpen=false;
+
+function toggleLetter(){
+  letterOpen=!letterOpen;
+  const env=document.getElementById("envelope");
+  const wrap=document.getElementById("letterWrap");
+  const hint=document.getElementById("hint");
+
+  env.classList.toggle("open",letterOpen);
+  wrap.classList.toggle("show",letterOpen);
+  hint.textContent=letterOpen?"TAP TO CLOSE ♥":"TAP THE ENVELOPE";
   startMusicOnce();
 }
 
