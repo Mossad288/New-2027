@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <title>Our Story 2027 ❤️</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
@@ -96,13 +97,20 @@ body{
 .script{font-family:'Great Vibes',cursive}
 
 button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  white-space:nowrap;
   border:1px solid #c99b83;
   color:#f9e8dc;
   background:linear-gradient(135deg,#6b2031,#39000d);
-  padding:11px 28px;
-  border-radius:30px;
-  font-family:'Cairo','Cormorant Garamond',serif;
-  font-size:16px;
+  padding:10px 26px;
+  min-height:42px;
+  border-radius:999px;
+  font-family:'Cormorant Garamond','Cairo',serif;
+  font-size:17px;
+  line-height:1;
   cursor:pointer;
   margin:10px 5px;
   box-shadow:0 5px 20px #16000655;
@@ -119,6 +127,7 @@ button:active{transform:scale(.95)}
   z-index:30;
   width:40px;
   height:40px;
+  min-height:40px;
   padding:0;
   margin:0;
   border-radius:50%;
@@ -321,14 +330,15 @@ button:active{transform:scale(.95)}
   margin-top:16px;
   background:rgba(100,45,58,.08);
   padding:4px;
-  border-radius:20px;
+  border-radius:999px;
 }
 
 .lang-btn{
   margin:0;
   padding:5px 14px;
+  min-height:auto;
   font-size:13px;
-  border-radius:16px;
+  border-radius:999px;
   border:1px solid #b58478;
   background:transparent;
   color:#642d3a;
@@ -455,7 +465,7 @@ button:active{transform:scale(.95)}
       <span>Happy</span>
       <span>New Year</span>
     </h1>
-    <p class="subtitle">Welcome with me in 2027 ❤️</p>
+    <p class="subtitle">Welcome to 2027 with you ❤️</p>
     <button onclick="nextPage(3, false)">Continue</button>
   </div>
   <div class="page-number">02 / 09</div>
