@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar">
 <head>
@@ -102,6 +101,18 @@ button{
 }
 
 button:active{transform:scale(.95)}
+
+.music-toggle{
+  position:fixed;
+  top:18px;
+  right:18px;
+  z-index:20;
+  padding:8px 14px;
+  margin:0;
+  font-size:14px;
+  border-radius:20px;
+  backdrop-filter:blur(6px);
+}
 
 .small-label{
   font-size:10px;
@@ -299,9 +310,11 @@ button:active{transform:scale(.95)}
 <div id="bg"></div>
 <div id="stars"></div>
 
+<button class="music-toggle" id="musicBtn" type="button" onclick="toggleMusic()">♪ Play</button>
+
 <!-- MUSIC HIDDEN -->
-<audio id="music" loop>
-  <source src="music/song.mp3" type="audio/mpeg">
+<audio id="music" loop preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
 </audio>
 
 <!-- PAGE 1 -->
@@ -483,9 +496,45 @@ for(let i=0;i<65;i++){
   document.body.appendChild(c);
 }
 
+/* MUSIC */
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("musicBtn");
+let musicStarted=false;
+
+function updateMusicBtn(){
+  musicBtn.textContent=music.paused?"♪ Play":"❚❚ Pause";
+}
+
+function startMusicOnce(){
+  if(musicStarted)return;
+  music.volume=0.65;
+  music.play().then(()=>{
+    musicStarted=true;
+    updateMusicBtn();
+  }).catch(()=>{});
+}
+
+function toggleMusic(){
+  if(music.paused){
+    music.volume=0.65;
+    music.play().then(()=>{
+      musicStarted=true;
+      updateMusicBtn();
+    }).catch(()=>{
+      musicBtn.textContent="♪ No Audio";
+    });
+  }else{
+    music.pause();
+    updateMusicBtn();
+  }
+}
+
+music.addEventListener("error",()=>{
+  musicBtn.textContent="♪ Missing mp3";
+});
+
 /* PAGE NAVIGATION */
 let currentPage=1;
-let musicStarted=false;
 
 function nextPage(n){
 
@@ -497,15 +546,7 @@ function nextPage(n){
   page.classList.add("active");
 
   window.scrollTo(0,0);
-
-  // Start hidden music after the first user interaction
-  if(!musicStarted){
-    const music=document.getElementById("music");
-    music.volume=0.65;
-    music.play().then(()=>{
-      musicStarted=true;
-    }).catch(()=>{});
-  }
+  startMusicOnce();
 }
 
 /* COUNTDOWN */
@@ -538,6 +579,7 @@ function openLetter(){
   document.getElementById("letter").classList.add("show");
 
   document.getElementById("hint").textContent="A MESSAGE FOR YOU ♥";
+  startMusicOnce();
 }
 
 </script>
